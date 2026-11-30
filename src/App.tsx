@@ -1,4 +1,4 @@
-import { Footer, Header, MenuItem } from './components';
+import { Footer, Header, MenuItem, OrderContents } from './components';
 
 const App = () => {
   return (
@@ -21,13 +21,7 @@ const App = () => {
           aria-labelledby="order-title"
           className="rounded-lg border border-dashed border-gray-400 p-5"
         >
-          <h2 id="order-title" className="text-4xl font-black">
-            Orden
-          </h2>
-          <p className="mt-10 text-center">Tu orden está vacía</p>
-          <p className="text-center text-sm text-gray-500">
-            Añade productos desde el menú
-          </p>
+          <OrderContents />
         </section>
       </main>
 
