@@ -6,7 +6,7 @@ describe('App', () => {
   it('shows the title', () => {
     render(<App />);
     expect(
-      screen.getByRole('heading', { name: 'Calculator' })
+      screen.getByText('Calculator - Todos los derechos reservados')
     ).toBeInTheDocument();
   });
 });

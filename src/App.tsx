@@ -1,3 +1,12 @@
-const App = () => <h1>Calculator</h1>;
+import { Footer } from './components';
+
+const App = () => {
+  return (
+    <>
+      {/* header, aside y main, sin cambios de momento */}
+      <Footer />
+    </>
+  );
+};
 
 export default App;
