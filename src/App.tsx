@@ -1,9 +1,10 @@
-import { Footer } from './components';
+import { Footer, Header } from './components';
 
 const App = () => {
   return (
     <>
-      {/* header, aside y main, sin cambios de momento */}
+      <Header />
+      {/* main con el menú y el panel de la orden, de momento vacío */}
       <Footer />
     </>
   );
