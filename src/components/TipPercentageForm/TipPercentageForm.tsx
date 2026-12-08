@@ -1,8 +1,4 @@
-const tipOptions = [
-  { value: 0.1, label: '10 %' },
-  { value: 0.2, label: '20 %' },
-  { value: 0.5, label: '50 %' },
-];
+import { TIP_OPTIONS } from '../../hooks';
 
 type TipPercentageFormProps = {
   tip: number;
@@ -18,7 +14,7 @@ export const TipPercentageForm = ({
       <h3 className="text-2xl font-black">Propina:</h3>
 
       <div className="mt-3 flex w-fit divide-x divide-gray-500 border border-gray-500">
-        {tipOptions.map((option) => (
+        {TIP_OPTIONS.map((option) => (
           <button
             key={option.value}
             type="button"

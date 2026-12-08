@@ -3,6 +3,11 @@ import type { MenuItem, OrderItem } from '../types';
 
 export const MIN_ITEMS = 1;
 export const MAX_ITEMS = 10;
+export const TIP_OPTIONS = [
+  { value: 0.1, label: '10 %' },
+  { value: 0.2, label: '20 %' },
+  { value: 0.5, label: '50 %' },
+];
 export const ORDER_STORAGE_KEY = 'calculator-order';
 export const TIP_STORAGE_KEY = 'calculator-tip';
 
