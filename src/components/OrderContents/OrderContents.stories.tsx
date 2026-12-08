@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { menuItems } from '../../data/db';
 import { OrderContents } from './OrderContents';
 
@@ -9,6 +10,9 @@ const meta = {
   },
   args: {
     order: [],
+    onIncrease: fn(),
+    onDecrease: fn(),
+    onRemove: fn(),
   },
 } satisfies Meta<typeof OrderContents>;
 

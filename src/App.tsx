@@ -8,27 +8,22 @@ import {
   TipPercentageForm,
 } from './components';
 import { menuItems } from './data/db';
-import type { MenuItem as MenuItemType, OrderItem } from './types';
+import { useOrder } from './hooks';
 
 const App = () => {
   const [menu] = useState(menuItems);
-  const [order, setOrder] = useState<OrderItem[]>([]);
-  const [tip, setTip] = useState(0);
-
-  const addItem = (item: MenuItemType) => {
-    const exists = order.find((orderItem) => orderItem.id === item.id);
-    if (exists) {
-      setOrder(
-        order.map((orderItem) =>
-          orderItem.id === item.id
-            ? { ...orderItem, quantity: orderItem.quantity + 1 }
-            : orderItem
-        )
-      );
-    } else {
-      setOrder([...order, { ...item, quantity: 1 }]);
-    }
-  };
+  const {
+    order,
+    tip,
+    paidTotal,
+    addItem,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem,
+    setTip,
+    clearOrder,
+    payOrder,
+  } = useOrder();
 
   return (
     <>
@@ -36,7 +31,7 @@ const App = () => {
 
       <main className="mx-auto mt-10 grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
         <section aria-labelledby="menu-title">
-          <h2 id="menu-title" className="text-4xl font-black">
+          <h2 id="menu-title" className="text-4xl font-black text-stone-900">
             Menú
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -48,11 +43,22 @@ const App = () => {
 
         <section
           aria-labelledby="order-title"
-          className="rounded-lg border border-dashed border-gray-400 p-5"
+          className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200 lg:sticky lg:top-6"
         >
-          <OrderContents order={order} />
+          <OrderContents
+            order={order}
+            onIncrease={increaseQuantity}
+            onDecrease={decreaseQuantity}
+            onRemove={removeItem}
+          />
           <TipPercentageForm tip={tip} onTipChange={setTip} />
-          <OrderTotals order={order} tip={tip} />
+          <OrderTotals
+            order={order}
+            tip={tip}
+            paidTotal={paidTotal}
+            onClear={clearOrder}
+            onPay={payOrder}
+          />
         </section>
       </main>
 

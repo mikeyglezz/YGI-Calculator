@@ -13,7 +13,7 @@ export const MenuItem = ({ item, onAdd }: MenuItemProps) => {
     <button
       type="button"
       onClick={() => onAdd(item)}
-      className="flex w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-300 bg-white text-left transition hover:border-teal-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
+      className="hover:ring-brand-500 focus-visible:outline-brand-700 flex w-full cursor-pointer flex-col overflow-hidden rounded-xl bg-white text-left shadow-sm ring-1 ring-stone-200 transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2"
     >
       <img
         className="aspect-4/3 w-full object-cover"
@@ -21,8 +21,10 @@ export const MenuItem = ({ item, onAdd }: MenuItemProps) => {
         alt=""
       />
       <span className="flex flex-1 flex-col justify-between gap-2 p-3">
-        <span className="text-gray-700">{name}</span>
-        <span className="font-bold text-gray-900">{formatCurrency(price)}</span>
+        <span className="text-stone-700">{name}</span>
+        <span className="text-brand-700 font-black">
+          {formatCurrency(price)}
+        </span>
       </span>
     </button>
   );

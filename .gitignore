@@ -26,3 +26,7 @@ dist-ssr
 
 *storybook.log
 storybook-static
+coverage
+
+# TypeDoc output
+docs/api

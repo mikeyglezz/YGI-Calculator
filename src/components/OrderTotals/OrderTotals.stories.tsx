@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { fn } from 'storybook/test';
 import { menuItems } from '../../data/db';
 import { OrderTotals } from './OrderTotals';
 
@@ -10,6 +11,9 @@ const meta = {
   args: {
     order: [],
     tip: 0,
+    paidTotal: null,
+    onClear: fn(),
+    onPay: fn(),
   },
 } satisfies Meta<typeof OrderTotals>;
 
@@ -26,5 +30,11 @@ export const WithItems: Story = {
       { ...menuItems[8], quantity: 1 },
     ],
     tip: 0.2,
+  },
+};
+
+export const Paid: Story = {
+  args: {
+    paidTotal: 240,
   },
 };
