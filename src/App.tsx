@@ -52,7 +52,7 @@ const App = () => {
         >
           <OrderContents order={order} />
           <TipPercentageForm tip={tip} onTipChange={setTip} />
-          <OrderTotals />
+          <OrderTotals order={order} tip={tip} />
         </section>
       </main>
 

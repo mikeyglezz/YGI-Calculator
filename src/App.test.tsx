@@ -28,6 +28,6 @@ describe('App', () => {
 
     expect(screen.getAllByRole('listitem')).toHaveLength(1);
     expect(screen.getByText('2 items')).toBeInTheDocument();
-    expect(screen.getByText('80,00 €')).toBeInTheDocument();
+    expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
   });
 });
