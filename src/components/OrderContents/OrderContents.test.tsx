@@ -6,18 +6,15 @@ describe('OrderContents', () => {
   it('shows the title and the item counter', () => {
     render(<OrderContents />);
     expect(screen.getByRole('heading', { name: 'Orden' })).toBeInTheDocument();
-    expect(screen.getByText('2 items')).toBeInTheDocument();
+    expect(screen.getByText('0 items')).toBeInTheDocument();
   });
 
-  it('shows the order line and the remove button', () => {
+  it('shows the empty order message', () => {
     render(<OrderContents />);
+    expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
     expect(
-      screen.getByText('Pizza a la Leña Chica - 30,00 €')
+      screen.getByText('Añade productos desde el menú')
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('button', {
-        name: 'Eliminar Pizza a la Leña Chica de la orden',
-      })
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
   });
 });
