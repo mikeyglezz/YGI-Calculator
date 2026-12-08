@@ -40,7 +40,7 @@ export const OrderTotals = ({
         </p>
       </div>
 
-      <div className="mt-8 grid grid-cols-2 gap-3">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2">
         <button
           type="button"
           className="cursor-pointer rounded border border-gray-500 py-3 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
