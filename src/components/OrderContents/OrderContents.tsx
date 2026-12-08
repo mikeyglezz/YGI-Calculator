@@ -42,7 +42,10 @@ export const OrderContents = ({
       ) : (
         <ul className="mt-6 divide-y divide-gray-300 border-y border-gray-300">
           {order.map((item) => (
-            <li key={item.id} className="flex items-center gap-3 py-3">
+            <li
+              key={item.id}
+              className="motion-safe:animate-fade-in flex items-center gap-3 py-3"
+            >
               <img
                 className="aspect-4/3 w-14 rounded object-cover"
                 src={`/img/${item.image}.jpg`}
