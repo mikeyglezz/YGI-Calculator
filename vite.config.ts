@@ -13,5 +13,9 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
+    coverage: {
+      include: ['src/hooks/**', 'src/components/**'],
+      exclude: ['**/*.stories.tsx', '**/index.ts', '**/__snapshots__/**'],
+    },
   },
 });
