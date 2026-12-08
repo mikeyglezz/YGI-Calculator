@@ -2,6 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { menuItems } from './data/db';
+import { ORDER_STORAGE_KEY } from './hooks';
 
 describe('App', () => {
   it('shows the menu and the order sections', () => {
@@ -93,5 +95,17 @@ describe('App', () => {
       screen.getByText('Pedido realizado. Total pagado: 110,00 €')
     ).toBeInTheDocument();
     expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
+  });
+
+  it('restores the order from localStorage on load', () => {
+    localStorage.setItem(
+      ORDER_STORAGE_KEY,
+      JSON.stringify([{ ...menuItems[8], quantity: 2 }])
+    );
+
+    render(<App />);
+
+    expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
+    expect(screen.getByText('2 items')).toBeInTheDocument();
   });
 });

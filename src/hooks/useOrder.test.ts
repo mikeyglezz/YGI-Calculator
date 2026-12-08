@@ -1,7 +1,13 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { MenuItem } from '../types';
-import { MAX_ITEMS, MIN_ITEMS, useOrder } from './useOrder';
+import {
+  MAX_ITEMS,
+  MIN_ITEMS,
+  ORDER_STORAGE_KEY,
+  TIP_STORAGE_KEY,
+  useOrder,
+} from './useOrder';
 
 const pizza: MenuItem = {
   id: 1,
@@ -95,5 +101,30 @@ describe('useOrder', () => {
     expect(result.current.paidTotal).toBe(30);
     expect(result.current.order).toEqual([]);
     expect(result.current.tip).toBe(0);
+  });
+
+  it('restores the order and the tip from localStorage', () => {
+    localStorage.setItem(
+      ORDER_STORAGE_KEY,
+      JSON.stringify([{ ...pizza, quantity: 3 }])
+    );
+    localStorage.setItem(TIP_STORAGE_KEY, JSON.stringify(0.5));
+
+    const { result } = renderHook(() => useOrder());
+
+    expect(result.current.order).toEqual([{ ...pizza, quantity: 3 }]);
+    expect(result.current.tip).toBe(0.5);
+  });
+
+  it('saves the order and the tip in localStorage when they change', () => {
+    const { result } = renderHook(() => useOrder());
+
+    act(() => result.current.addItem(pizza));
+    act(() => result.current.setTip(0.1));
+
+    expect(JSON.parse(localStorage.getItem(ORDER_STORAGE_KEY)!)).toEqual([
+      { ...pizza, quantity: 1 },
+    ]);
+    expect(JSON.parse(localStorage.getItem(TIP_STORAGE_KEY)!)).toBe(0.1);
   });
 });

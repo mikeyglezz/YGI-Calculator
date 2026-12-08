@@ -1,13 +1,33 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { MenuItem, OrderItem } from '../types';
 
 export const MIN_ITEMS = 1;
 export const MAX_ITEMS = 10;
+export const ORDER_STORAGE_KEY = 'calculator-order';
+export const TIP_STORAGE_KEY = 'calculator-tip';
+
+const loadOrder = (): OrderItem[] => {
+  const stored = localStorage.getItem(ORDER_STORAGE_KEY);
+  return stored ? JSON.parse(stored) : [];
+};
+
+const loadTip = (): number => {
+  const stored = localStorage.getItem(TIP_STORAGE_KEY);
+  return stored ? JSON.parse(stored) : 0;
+};
 
 export const useOrder = () => {
-  const [order, setOrder] = useState<OrderItem[]>([]);
-  const [tip, setTip] = useState(0);
+  const [order, setOrder] = useState<OrderItem[]>(loadOrder);
+  const [tip, setTip] = useState(loadTip);
   const [paidTotal, setPaidTotal] = useState<number | null>(null);
+
+  useEffect(() => {
+    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(order));
+  }, [order]);
+
+  useEffect(() => {
+    localStorage.setItem(TIP_STORAGE_KEY, JSON.stringify(tip));
+  }, [tip]);
 
   const addItem = (item: MenuItem) => {
     setPaidTotal(null);
