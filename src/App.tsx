@@ -1,4 +1,10 @@
-import { Footer, Header, MenuItem, OrderContents } from './components';
+import {
+  Footer,
+  Header,
+  MenuItem,
+  OrderContents,
+  TipPercentageForm,
+} from './components';
 
 const App = () => {
   return (
@@ -22,6 +28,7 @@ const App = () => {
           className="rounded-lg border border-dashed border-gray-400 p-5"
         >
           <OrderContents />
+          <TipPercentageForm />
         </section>
       </main>
 
