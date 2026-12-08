@@ -30,4 +30,28 @@ describe('App', () => {
     expect(screen.getByText('2 items')).toBeInTheDocument();
     expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
   });
+
+  it('adds products, chooses a tip and shows the total', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const pizza = screen.getByRole('button', {
+      name: /pizza a la leña chica/i,
+    });
+    await user.click(pizza);
+    await user.click(pizza);
+    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+    await user.click(screen.getByRole('button', { name: /tequila/i }));
+    await user.click(screen.getByRole('button', { name: '20 %' }));
+
+    // 2 × 30 + 100 + 40 = 200; 20 % of 200 = 40; 200 + 40 = 240
+    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(screen.getByText('4 items')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '20 %' })).toHaveAttribute(
+      'aria-pressed',
+      'true'
+    );
+    expect(screen.getByText('200,00 €')).toBeInTheDocument();
+    expect(screen.getByText('240,00 €')).toBeInTheDocument();
+  });
 });
