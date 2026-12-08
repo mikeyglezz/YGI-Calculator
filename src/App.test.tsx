@@ -11,6 +11,9 @@ describe('App', () => {
 
   it('shows the 12 products of the menu', () => {
     render(<App />);
-    expect(screen.getAllByRole('button', { name: /30,00 €/ })).toHaveLength(12);
+    expect(screen.getAllByRole('button', { name: /€/ })).toHaveLength(12);
+    expect(
+      screen.getByRole('button', { name: /café capuchino/i })
+    ).toBeInTheDocument();
   });
 });

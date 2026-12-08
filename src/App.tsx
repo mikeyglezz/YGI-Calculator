@@ -23,7 +23,7 @@ const App = () => {
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
             {menu.map((item) => (
-              <MenuItem key={item.id} />
+              <MenuItem key={item.id} item={item} />
             ))}
           </div>
         </section>
