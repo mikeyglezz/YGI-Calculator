@@ -3,6 +3,7 @@ import {
   Header,
   MenuItem,
   OrderContents,
+  OrderTotals,
   TipPercentageForm,
 } from './components';
 
@@ -29,6 +30,7 @@ const App = () => {
         >
           <OrderContents />
           <TipPercentageForm />
+          <OrderTotals />
         </section>
       </main>
 
