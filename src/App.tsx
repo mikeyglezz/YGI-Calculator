@@ -31,7 +31,7 @@ const App = () => {
 
       <main className="mx-auto mt-10 grid max-w-6xl gap-10 px-4 lg:grid-cols-2">
         <section aria-labelledby="menu-title">
-          <h2 id="menu-title" className="text-4xl font-black">
+          <h2 id="menu-title" className="text-4xl font-black text-stone-900">
             Menú
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
@@ -43,7 +43,7 @@ const App = () => {
 
         <section
           aria-labelledby="order-title"
-          className="rounded-lg border border-dashed border-gray-400 p-5"
+          className="h-fit rounded-2xl bg-white p-6 shadow-sm ring-1 ring-stone-200 lg:sticky lg:top-6"
         >
           <OrderContents
             order={order}

@@ -3,6 +3,13 @@
 @theme {
   --font-sans: 'Outfit', sans-serif;
 
+  --color-brand-50: #fdf4ef;
+  --color-brand-100: #fbe3d5;
+  --color-brand-500: #e2683c;
+  --color-brand-700: #a6401f;
+  --color-brand-800: #85331a;
+  --color-cream: #faf7f2;
+
   --animate-fade-in: fade-in 0.3s ease-out;
 
   @keyframes fade-in {
