@@ -13,6 +13,7 @@ import type { MenuItem as MenuItemType, OrderItem } from './types';
 const App = () => {
   const [menu] = useState(menuItems);
   const [order, setOrder] = useState<OrderItem[]>([]);
+  const [tip, setTip] = useState(0);
 
   const addItem = (item: MenuItemType) => {
     const exists = order.find((orderItem) => orderItem.id === item.id);
@@ -50,7 +51,7 @@ const App = () => {
           className="rounded-lg border border-dashed border-gray-400 p-5"
         >
           <OrderContents order={order} />
-          <TipPercentageForm />
+          <TipPercentageForm tip={tip} onTipChange={setTip} />
           <OrderTotals />
         </section>
       </main>
