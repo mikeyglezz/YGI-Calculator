@@ -12,7 +12,16 @@ import { useOrder } from './hooks';
 
 const App = () => {
   const [menu] = useState(menuItems);
-  const { order, tip, addItem, setTip } = useOrder();
+  const {
+    order,
+    tip,
+    addItem,
+    increaseQuantity,
+    decreaseQuantity,
+    removeItem,
+    setTip,
+    clearOrder,
+  } = useOrder();
 
   return (
     <>
@@ -34,9 +43,14 @@ const App = () => {
           aria-labelledby="order-title"
           className="rounded-lg border border-dashed border-gray-400 p-5"
         >
-          <OrderContents order={order} />
+          <OrderContents
+            order={order}
+            onIncrease={increaseQuantity}
+            onDecrease={decreaseQuantity}
+            onRemove={removeItem}
+          />
           <TipPercentageForm tip={tip} onTipChange={setTip} />
-          <OrderTotals order={order} tip={tip} />
+          <OrderTotals order={order} tip={tip} onClear={clearOrder} />
         </section>
       </main>
 

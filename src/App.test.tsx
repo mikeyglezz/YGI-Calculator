@@ -54,4 +54,30 @@ describe('App', () => {
     expect(screen.getByText('200,00 €')).toBeInTheDocument();
     expect(screen.getByText('240,00 €')).toBeInTheDocument();
   });
+
+  it('changes quantities, removes a line and clears the order', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /tequila/i }));
+    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+
+    await user.click(
+      screen.getByRole('button', { name: 'Añadir una unidad de Tequila' })
+    );
+    expect(screen.getByText('3 items')).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', { name: 'Quitar una unidad de Tequila' })
+    );
+    expect(screen.getByText('2 items')).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole('button', { name: 'Eliminar Rib Eye 800g de la orden' })
+    );
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+
+    await user.click(screen.getByRole('button', { name: 'Vaciar Orden' }));
+    expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
+  });
 });

@@ -4,9 +4,10 @@ import { formatCurrency } from '../../utils';
 type OrderTotalsProps = {
   order: OrderItem[];
   tip: number;
+  onClear: () => void;
 };
 
-export const OrderTotals = ({ order, tip }: OrderTotalsProps) => {
+export const OrderTotals = ({ order, tip, onClear }: OrderTotalsProps) => {
   const isEmpty = order.length === 0;
   const subtotal = order.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -36,6 +37,7 @@ export const OrderTotals = ({ order, tip }: OrderTotalsProps) => {
           type="button"
           className="cursor-pointer rounded border border-gray-500 py-3 transition hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isEmpty}
+          onClick={onClear}
         >
           Vaciar Orden
         </button>

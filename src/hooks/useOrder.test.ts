@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import type { MenuItem } from '../types';
-import { useOrder } from './useOrder';
+import { MAX_ITEMS, MIN_ITEMS, useOrder } from './useOrder';
 
 const pizza: MenuItem = {
   id: 1,
@@ -35,11 +35,53 @@ describe('useOrder', () => {
     expect(result.current.order[0].quantity).toBe(2);
   });
 
+  it('does not add more than the maximum quantity of a product', () => {
+    const { result } = renderHook(() => useOrder());
+
+    for (let i = 0; i < MAX_ITEMS + 2; i++) {
+      act(() => result.current.addItem(pizza));
+    }
+
+    expect(result.current.order[0].quantity).toBe(MAX_ITEMS);
+  });
+
+  it('increases and decreases the quantity within the limits', () => {
+    const { result } = renderHook(() => useOrder());
+    act(() => result.current.addItem(pizza));
+
+    act(() => result.current.increaseQuantity(pizza.id));
+    expect(result.current.order[0].quantity).toBe(2);
+
+    act(() => result.current.decreaseQuantity(pizza.id));
+    act(() => result.current.decreaseQuantity(pizza.id));
+    expect(result.current.order[0].quantity).toBe(MIN_ITEMS);
+  });
+
+  it('removes a product from the order', () => {
+    const { result } = renderHook(() => useOrder());
+    act(() => result.current.addItem(pizza));
+
+    act(() => result.current.removeItem(pizza.id));
+
+    expect(result.current.order).toEqual([]);
+  });
+
   it('chooses the tip', () => {
     const { result } = renderHook(() => useOrder());
 
     act(() => result.current.setTip(0.2));
 
     expect(result.current.tip).toBe(0.2);
+  });
+
+  it('clears the order and the tip', () => {
+    const { result } = renderHook(() => useOrder());
+    act(() => result.current.addItem(pizza));
+    act(() => result.current.setTip(0.2));
+
+    act(() => result.current.clearOrder());
+
+    expect(result.current.order).toEqual([]);
+    expect(result.current.tip).toBe(0);
   });
 });

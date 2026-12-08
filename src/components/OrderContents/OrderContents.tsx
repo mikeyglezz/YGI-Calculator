@@ -1,11 +1,20 @@
+import { MAX_ITEMS, MIN_ITEMS } from '../../hooks';
 import type { OrderItem } from '../../types';
 import { formatCurrency } from '../../utils';
 
 type OrderContentsProps = {
   order: OrderItem[];
+  onIncrease: (id: OrderItem['id']) => void;
+  onDecrease: (id: OrderItem['id']) => void;
+  onRemove: (id: OrderItem['id']) => void;
 };
 
-export const OrderContents = ({ order }: OrderContentsProps) => {
+export const OrderContents = ({
+  order,
+  onIncrease,
+  onDecrease,
+  onRemove,
+}: OrderContentsProps) => {
   const isEmpty = order.length === 0;
   const itemCount = order.reduce((total, item) => total + item.quantity, 0);
 
@@ -48,6 +57,8 @@ export const OrderContents = ({ order }: OrderContentsProps) => {
                     type="button"
                     className="size-6 rounded bg-gray-900 text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:bg-gray-400"
                     aria-label={`Quitar una unidad de ${item.name}`}
+                    disabled={item.quantity <= MIN_ITEMS}
+                    onClick={() => onDecrease(item.id)}
                   >
                     -
                   </button>
@@ -56,6 +67,8 @@ export const OrderContents = ({ order }: OrderContentsProps) => {
                     type="button"
                     className="size-6 rounded bg-gray-900 text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:bg-gray-400"
                     aria-label={`Añadir una unidad de ${item.name}`}
+                    disabled={item.quantity >= MAX_ITEMS}
+                    onClick={() => onIncrease(item.id)}
                   >
                     +
                   </button>
@@ -68,6 +81,7 @@ export const OrderContents = ({ order }: OrderContentsProps) => {
                 type="button"
                 className="size-6 rounded-full bg-red-600 text-xs font-bold text-white transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
                 aria-label={`Eliminar ${item.name} de la orden`}
+                onClick={() => onRemove(item.id)}
               >
                 X
               </button>
