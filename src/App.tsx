@@ -8,27 +8,11 @@ import {
   TipPercentageForm,
 } from './components';
 import { menuItems } from './data/db';
-import type { MenuItem as MenuItemType, OrderItem } from './types';
+import { useOrder } from './hooks';
 
 const App = () => {
   const [menu] = useState(menuItems);
-  const [order, setOrder] = useState<OrderItem[]>([]);
-  const [tip, setTip] = useState(0);
-
-  const addItem = (item: MenuItemType) => {
-    const exists = order.find((orderItem) => orderItem.id === item.id);
-    if (exists) {
-      setOrder(
-        order.map((orderItem) =>
-          orderItem.id === item.id
-            ? { ...orderItem, quantity: orderItem.quantity + 1 }
-            : orderItem
-        )
-      );
-    } else {
-      setOrder([...order, { ...item, quantity: 1 }]);
-    }
-  };
+  const { order, tip, addItem, setTip } = useOrder();
 
   return (
     <>
