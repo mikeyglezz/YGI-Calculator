@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 import storybook from 'eslint-plugin-storybook';
 
 export default defineConfig([
-  globalIgnores(['dist', 'storybook-static', 'coverage']),
+  globalIgnores(['dist', 'storybook-static', 'coverage', 'docs/api']),
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
