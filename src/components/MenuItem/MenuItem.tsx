@@ -3,14 +3,16 @@ import { formatCurrency } from '../../utils';
 
 type MenuItemProps = {
   item: MenuItemType;
+  onAdd: (item: MenuItemType) => void;
 };
 
-export const MenuItem = ({ item }: MenuItemProps) => {
+export const MenuItem = ({ item, onAdd }: MenuItemProps) => {
   const { name, price, image } = item;
 
   return (
     <button
       type="button"
+      onClick={() => onAdd(item)}
       className="flex w-full cursor-pointer flex-col overflow-hidden rounded-lg border border-gray-300 bg-white text-left transition hover:border-teal-500 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600"
     >
       <img

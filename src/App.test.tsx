@@ -1,4 +1,5 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import App from './App';
 
@@ -15,5 +16,18 @@ describe('App', () => {
     expect(
       screen.getByRole('button', { name: /café capuchino/i })
     ).toBeInTheDocument();
+  });
+
+  it('adds a product to the order and increases its quantity', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const tequila = screen.getByRole('button', { name: /tequila/i });
+    await user.click(tequila);
+    await user.click(tequila);
+
+    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(screen.getByText('2 items')).toBeInTheDocument();
+    expect(screen.getByText('80,00 €')).toBeInTheDocument();
   });
 });

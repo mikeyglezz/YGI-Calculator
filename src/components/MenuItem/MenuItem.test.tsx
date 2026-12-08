@@ -1,5 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 import type { MenuItem as MenuItemType } from '../../types';
 import { MenuItem } from './MenuItem';
 
@@ -12,15 +13,19 @@ const item: MenuItemType = {
 
 describe('MenuItem', () => {
   it('shows the product name and price', () => {
-    render(<MenuItem item={item} />);
+    render(<MenuItem item={item} onAdd={vi.fn()} />);
     expect(screen.getByText('Pizza de prueba')).toBeInTheDocument();
     expect(screen.getByText('25,00 €')).toBeInTheDocument();
   });
 
-  it('shows the product as a button to add it to the order', () => {
-    render(<MenuItem item={item} />);
-    expect(
-      screen.getByRole('button', { name: /pizza de prueba/i })
-    ).toBeInTheDocument();
+  it('calls onAdd with the product when it is clicked', async () => {
+    const user = userEvent.setup();
+    const onAdd = vi.fn();
+    render(<MenuItem item={item} onAdd={onAdd} />);
+
+    await user.click(screen.getByRole('button', { name: /pizza de prueba/i }));
+
+    expect(onAdd).toHaveBeenCalledTimes(1);
+    expect(onAdd).toHaveBeenCalledWith(item);
   });
 });
