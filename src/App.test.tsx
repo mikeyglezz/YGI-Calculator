@@ -80,4 +80,18 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: 'Vaciar Orden' }));
     expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
   });
+
+  it('pays the order and shows the paid total', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+    await user.click(screen.getByRole('button', { name: '10 %' }));
+    await user.click(screen.getByRole('button', { name: 'Pagar' }));
+
+    expect(
+      screen.getByText('Pedido realizado. Total pagado: 110,00 €')
+    ).toBeInTheDocument();
+    expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
+  });
 });

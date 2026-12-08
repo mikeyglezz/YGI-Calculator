@@ -21,9 +21,21 @@ const order: OrderItem[] = [
   },
 ];
 
+const renderOrderTotals = (
+  items: OrderItem[] = [],
+  tip = 0,
+  paidTotal: number | null = null
+) => {
+  const handlers = { onClear: vi.fn(), onPay: vi.fn() };
+  render(
+    <OrderTotals order={items} tip={tip} paidTotal={paidTotal} {...handlers} />
+  );
+  return handlers;
+};
+
 describe('OrderTotals', () => {
   it('shows zero and disables the buttons when the order is empty', () => {
-    render(<OrderTotals order={[]} tip={0} onClear={vi.fn()} />);
+    renderOrderTotals();
     expect(
       screen.getByRole('heading', { name: 'Resumen' })
     ).toBeInTheDocument();
@@ -34,7 +46,7 @@ describe('OrderTotals', () => {
 
   it('calculates the subtotal, the tip and the total', () => {
     // 2 × 25 + 10 = 60; 20 % of 60 = 12; 60 + 12 = 72
-    render(<OrderTotals order={order} tip={0.2} onClear={vi.fn()} />);
+    renderOrderTotals(order, 0.2);
     expect(screen.getByText('60,00 €')).toBeInTheDocument();
     expect(screen.getByText('12,00 €')).toBeInTheDocument();
     expect(screen.getByText('72,00 €')).toBeInTheDocument();
@@ -44,11 +56,26 @@ describe('OrderTotals', () => {
 
   it('calls onClear when the clear button is clicked', async () => {
     const user = userEvent.setup();
-    const onClear = vi.fn();
-    render(<OrderTotals order={order} tip={0} onClear={onClear} />);
+    const { onClear } = renderOrderTotals(order);
 
     await user.click(screen.getByRole('button', { name: 'Vaciar Orden' }));
 
     expect(onClear).toHaveBeenCalledTimes(1);
+  });
+
+  it('calls onPay with the total when the pay button is clicked', async () => {
+    const user = userEvent.setup();
+    const { onPay } = renderOrderTotals(order, 0.2);
+
+    await user.click(screen.getByRole('button', { name: 'Pagar' }));
+
+    expect(onPay).toHaveBeenCalledWith(72);
+  });
+
+  it('shows the paid message', () => {
+    renderOrderTotals([], 0, 72);
+    expect(
+      screen.getByText('Pedido realizado. Total pagado: 72,00 €')
+    ).toBeInTheDocument();
   });
 });

@@ -84,4 +84,16 @@ describe('useOrder', () => {
     expect(result.current.order).toEqual([]);
     expect(result.current.tip).toBe(0);
   });
+
+  it('pays the order: saves the paid total and empties the order', () => {
+    const { result } = renderHook(() => useOrder());
+    act(() => result.current.addItem(pizza));
+    act(() => result.current.setTip(0.2));
+
+    act(() => result.current.payOrder(30));
+
+    expect(result.current.paidTotal).toBe(30);
+    expect(result.current.order).toEqual([]);
+    expect(result.current.tip).toBe(0);
+  });
 });

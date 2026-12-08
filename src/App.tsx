@@ -15,12 +15,14 @@ const App = () => {
   const {
     order,
     tip,
+    paidTotal,
     addItem,
     increaseQuantity,
     decreaseQuantity,
     removeItem,
     setTip,
     clearOrder,
+    payOrder,
   } = useOrder();
 
   return (
@@ -50,7 +52,13 @@ const App = () => {
             onRemove={removeItem}
           />
           <TipPercentageForm tip={tip} onTipChange={setTip} />
-          <OrderTotals order={order} tip={tip} onClear={clearOrder} />
+          <OrderTotals
+            order={order}
+            tip={tip}
+            paidTotal={paidTotal}
+            onClear={clearOrder}
+            onPay={payOrder}
+          />
         </section>
       </main>
 

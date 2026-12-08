@@ -4,10 +4,18 @@ import { formatCurrency } from '../../utils';
 type OrderTotalsProps = {
   order: OrderItem[];
   tip: number;
+  paidTotal: number | null;
   onClear: () => void;
+  onPay: (total: number) => void;
 };
 
-export const OrderTotals = ({ order, tip, onClear }: OrderTotalsProps) => {
+export const OrderTotals = ({
+  order,
+  tip,
+  paidTotal,
+  onClear,
+  onPay,
+}: OrderTotalsProps) => {
   const isEmpty = order.length === 0;
   const subtotal = order.reduce(
     (total, item) => total + item.price * item.quantity,
@@ -45,10 +53,19 @@ export const OrderTotals = ({ order, tip, onClear }: OrderTotalsProps) => {
           type="button"
           className="cursor-pointer rounded bg-gray-900 py-3 font-bold text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 disabled:cursor-not-allowed disabled:opacity-50"
           disabled={isEmpty}
+          onClick={() => onPay(total)}
         >
           Pagar
         </button>
       </div>
+
+      <p
+        className="mt-6 text-center font-bold text-teal-700"
+        aria-live="polite"
+      >
+        {paidTotal !== null &&
+          `Pedido realizado. Total pagado: ${formatCurrency(paidTotal)}`}
+      </p>
     </div>
   );
 };

@@ -7,8 +7,10 @@ export const MAX_ITEMS = 10;
 export const useOrder = () => {
   const [order, setOrder] = useState<OrderItem[]>([]);
   const [tip, setTip] = useState(0);
+  const [paidTotal, setPaidTotal] = useState<number | null>(null);
 
   const addItem = (item: MenuItem) => {
+    setPaidTotal(null);
     const exists = order.find((orderItem) => orderItem.id === item.id);
     if (exists) {
       if (exists.quantity >= MAX_ITEMS) return;
@@ -53,14 +55,21 @@ export const useOrder = () => {
     setTip(0);
   };
 
+  const payOrder = (total: number) => {
+    setPaidTotal(total);
+    clearOrder();
+  };
+
   return {
     order,
     tip,
+    paidTotal,
     addItem,
     increaseQuantity,
     decreaseQuantity,
     removeItem,
     setTip,
     clearOrder,
+    payOrder,
   };
 };
