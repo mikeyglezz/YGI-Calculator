@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Footer,
   Header,
@@ -6,8 +7,11 @@ import {
   OrderTotals,
   TipPercentageForm,
 } from './components';
+import { menuItems } from './data/db';
 
 const App = () => {
+  const [menu] = useState(menuItems);
+
   return (
     <>
       <Header />
@@ -18,9 +22,9 @@ const App = () => {
             Menú
           </h2>
           <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3">
-            <MenuItem />
-            <MenuItem />
-            <MenuItem />
+            {menu.map((item) => (
+              <MenuItem key={item.id} />
+            ))}
           </div>
         </section>
 
