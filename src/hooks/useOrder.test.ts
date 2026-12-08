@@ -116,6 +116,16 @@ describe('useOrder', () => {
     expect(result.current.tip).toBe(0.5);
   });
 
+  it('starts empty when the saved data is corrupt', () => {
+    localStorage.setItem(ORDER_STORAGE_KEY, '{not valid json');
+    localStorage.setItem(TIP_STORAGE_KEY, 'abc');
+
+    const { result } = renderHook(() => useOrder());
+
+    expect(result.current.order).toEqual([]);
+    expect(result.current.tip).toBe(0);
+  });
+
   it('saves the order and the tip in localStorage when they change', () => {
     const { result } = renderHook(() => useOrder());
 

@@ -12,13 +12,21 @@ export const ORDER_STORAGE_KEY = 'calculator-order';
 export const TIP_STORAGE_KEY = 'calculator-tip';
 
 const loadOrder = (): OrderItem[] => {
-  const stored = localStorage.getItem(ORDER_STORAGE_KEY);
-  return stored ? JSON.parse(stored) : [];
+  try {
+    const stored = localStorage.getItem(ORDER_STORAGE_KEY);
+    return stored ? JSON.parse(stored) : [];
+  } catch {
+    return [];
+  }
 };
 
 const loadTip = (): number => {
-  const stored = localStorage.getItem(TIP_STORAGE_KEY);
-  return stored ? JSON.parse(stored) : 0;
+  try {
+    const stored = localStorage.getItem(TIP_STORAGE_KEY);
+    return stored ? JSON.parse(stored) : 0;
+  } catch {
+    return 0;
+  }
 };
 
 export const useOrder = () => {
