@@ -186,7 +186,7 @@ Como la web cuelga de una subcarpeta (`/<repo>/`), el build recibe `BASE_PATH`, 
 - **M-08 Integración continua con GitHub Actions** (ver [Integración continua](#integración-continua)).
 - **M-09 Despliegue en GitHub Pages**: la aplicación, Storybook y la documentación publicadas (ver [Despliegue](#despliegue)).
 
-Además, de la versión anterior: lectura segura de `localStorage` con datos corruptos, test de snapshot del `Footer`, cobertura por encima del 80 % (`npm run coverage`) y animación de las líneas nuevas que respeta `prefers-reduced-motion`.
+Además, de la versión anterior: lectura segura de `localStorage` con datos corruptos, test de snapshot del `Footer`, cobertura por encima del 80 % (`npm run coverage`) y animación de entrada de las líneas nuevas de la orden.
 
 ## Imágenes
 
