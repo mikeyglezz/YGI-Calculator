@@ -31,5 +31,9 @@ coverage
 # TypeDoc output
 docs/api
 
+# Playwright
+playwright-report
+test-results
+
 # Supabase keys of each developer (see .env.example)
 .env

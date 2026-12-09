@@ -9,6 +9,8 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
+    // The end-to-end tests run with Playwright, not Vitest.
+    exclude: ['e2e/**', 'node_modules/**'],
     coverage: {
       include: ['src/hooks/**', 'src/components/**'],
       exclude: ['**/*.stories.tsx', '**/index.ts', '**/__snapshots__/**'],
