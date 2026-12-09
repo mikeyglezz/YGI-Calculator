@@ -6,7 +6,7 @@ export type MenuItem = {
   name: string;
   /** Price in euros. */
   price: number;
-  /** Name of the image in `public/img/`, without the extension. */
+  /** URL of the image: in Supabase Storage, or `img/…` for the local data. */
   image: string;
 };
 

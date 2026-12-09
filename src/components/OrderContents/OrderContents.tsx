@@ -48,7 +48,7 @@ export const OrderContents = ({
             >
               <img
                 className="size-14 rounded-lg object-cover"
-                src={`/img/${item.image}.jpg`}
+                src={item.image}
                 alt=""
               />
               <div className="flex-1">

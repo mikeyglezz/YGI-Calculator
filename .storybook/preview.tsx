@@ -1,6 +1,10 @@
 import type { Preview } from '@storybook/react-vite';
 import { createMemoryRouter, RouterProvider } from 'react-router';
+import { sb } from 'storybook/test';
 import '../src/index.css';
+
+// Storybook uses the fake menu of `src/api/products/__mocks__`, not Supabase.
+sb.mock(import('../src/api/products/products.ts'));
 
 const preview: Preview = {
   tags: ['autodocs'],

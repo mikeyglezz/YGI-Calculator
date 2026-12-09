@@ -15,7 +15,7 @@ export const ProductDetail = () => {
     <article className="mx-auto grid max-w-4xl items-center gap-8 md:grid-cols-2">
       <img
         className="aspect-4/3 w-full rounded-2xl object-cover shadow-sm"
-        src={`/img/${image}.jpg`}
+        src={image}
         alt={name}
       />
       <div>

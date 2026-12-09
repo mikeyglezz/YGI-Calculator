@@ -9,7 +9,7 @@ const order: OrderItem[] = [
     id: 1,
     name: 'Pizza de prueba',
     price: 25,
-    image: 'pizza_chica',
+    image: 'img/pizza_chica.jpg',
     quantity: 2,
   },
   {
