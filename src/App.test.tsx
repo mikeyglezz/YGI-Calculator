@@ -61,6 +61,18 @@ describe('App', () => {
     expect(screen.getByText('240,00 €')).toBeInTheDocument();
   });
 
+  it('applies a custom tip written by the customer', async () => {
+    const user = userEvent.setup();
+    renderApp();
+
+    await user.click(screen.getByRole('button', { name: /tequila/i }));
+    await user.type(screen.getByLabelText('Otro porcentaje'), '15');
+
+    // 15 % of 40 = 6; 40 + 6 = 46
+    expect(screen.getByText('6,00 €')).toBeInTheDocument();
+    expect(screen.getByText('46,00 €')).toBeInTheDocument();
+  });
+
   it('changes quantities, removes a line and clears the order', async () => {
     const user = userEvent.setup();
     renderApp();
