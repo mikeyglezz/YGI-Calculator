@@ -1,11 +1,19 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import App from './App';
+import { OrderProvider } from './context';
 
 const meta = {
   component: App,
   parameters: {
     layout: 'fullscreen',
   },
+  decorators: [
+    (Story) => (
+      <OrderProvider>
+        <Story />
+      </OrderProvider>
+    ),
+  ],
 } satisfies Meta<typeof App>;
 
 export default meta;

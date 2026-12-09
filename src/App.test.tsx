@@ -2,18 +2,22 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { OrderProvider } from './context';
 import { menuItems } from './data/db';
 import { ORDER_STORAGE_KEY } from './hooks';
 
+/** Renders the app inside its OrderProvider, as main.tsx does. */
+const renderApp = () => render(<App />, { wrapper: OrderProvider });
+
 describe('App', () => {
   it('shows the menu and the order sections', () => {
-    render(<App />);
+    renderApp();
     expect(screen.getByRole('heading', { name: 'Menú' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Orden' })).toBeInTheDocument();
   });
 
   it('shows the 12 products of the menu', () => {
-    render(<App />);
+    renderApp();
     expect(screen.getAllByRole('button', { name: /€/ })).toHaveLength(12);
     expect(
       screen.getByRole('button', { name: /café capuchino/i })
@@ -22,7 +26,7 @@ describe('App', () => {
 
   it('adds a product to the order and increases its quantity', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    renderApp();
 
     const tequila = screen.getByRole('button', { name: /tequila/i });
     await user.click(tequila);
@@ -35,7 +39,7 @@ describe('App', () => {
 
   it('adds products, chooses a tip and shows the total', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    renderApp();
 
     const pizza = screen.getByRole('button', {
       name: /pizza a la leña chica/i,
@@ -59,7 +63,7 @@ describe('App', () => {
 
   it('changes quantities, removes a line and clears the order', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    renderApp();
 
     await user.click(screen.getByRole('button', { name: /tequila/i }));
     await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
@@ -85,7 +89,7 @@ describe('App', () => {
 
   it('pays the order and shows the paid total', async () => {
     const user = userEvent.setup();
-    render(<App />);
+    renderApp();
 
     await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
     await user.click(screen.getByRole('button', { name: '10 %' }));
@@ -103,7 +107,7 @@ describe('App', () => {
       JSON.stringify([{ ...menuItems[8], quantity: 2 }])
     );
 
-    render(<App />);
+    renderApp();
 
     expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
     expect(screen.getByText('2 items')).toBeInTheDocument();
