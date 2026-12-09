@@ -1,10 +1,16 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import { menuItems } from './data/db';
 import { ORDER_STORAGE_KEY } from './hooks';
 
 import { renderApp } from './test';
+
+/** The lines of the order, without the items of the header menu. */
+const orderLines = () =>
+  within(screen.getByRole('region', { name: 'Orden' })).getAllByRole(
+    'listitem'
+  );
 
 /** Opens the app at the menu and waits until its loader has finished. */
 const renderMenu = async () => {
@@ -45,7 +51,7 @@ describe('App', () => {
     await user.click(tequila);
     await user.click(tequila);
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(orderLines()).toHaveLength(1);
     expect(screen.getByText('2 items')).toBeInTheDocument();
     expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
   });
@@ -64,7 +70,7 @@ describe('App', () => {
     await user.click(screen.getByRole('button', { name: '20 %' }));
 
     // 2 × 30 + 100 + 40 = 200; 20 % of 200 = 40; 200 + 40 = 240
-    expect(screen.getAllByRole('listitem')).toHaveLength(3);
+    expect(orderLines()).toHaveLength(3);
     expect(screen.getByText('4 items')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '20 %' })).toHaveAttribute(
       'aria-pressed',
@@ -106,7 +112,7 @@ describe('App', () => {
     await user.click(
       screen.getByRole('button', { name: 'Eliminar Rib Eye 800g de la orden' })
     );
-    expect(screen.getAllByRole('listitem')).toHaveLength(1);
+    expect(orderLines()).toHaveLength(1);
 
     await user.click(screen.getByRole('button', { name: 'Vaciar Orden' }));
     expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();

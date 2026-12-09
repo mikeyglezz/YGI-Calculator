@@ -1,4 +1,4 @@
-import type { MenuItem } from '../../../types';
+import type { MenuItem, NewProduct } from '../../../types';
 
 /**
  * Fake menu for the tests and Storybook: the 12 products of `db.ts`, with
@@ -62,7 +62,24 @@ export const products: MenuItem[] = [
   },
 ];
 
-export const getProducts = async (): Promise<MenuItem[]> => products;
+/** Products created during the current test or story. */
+const created: MenuItem[] = [];
+
+export const getProducts = async (): Promise<MenuItem[]> => [
+  ...products,
+  ...created,
+];
 
 export const getProduct = async (id: number): Promise<MenuItem | null> =>
-  products.find((product) => product.id === id) ?? null;
+  [...products, ...created].find((product) => product.id === id) ?? null;
+
+export const createProduct = async (input: NewProduct): Promise<MenuItem> => {
+  const product: MenuItem = {
+    id: products.length + created.length + 1,
+    name: input.name,
+    price: input.price,
+    image: 'img/pizza_chica.jpg',
+  };
+  created.push(product);
+  return product;
+};

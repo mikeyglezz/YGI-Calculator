@@ -1,8 +1,8 @@
 import { createBrowserRouter, type RouteObject } from 'react-router';
 import { Loading } from './components';
 import { Layout } from './layouts';
-import { productLoader, productsLoader } from './loaders';
-import { Home, NotFound, ProductDetail, RouteError } from './pages';
+import { createProductAction, productLoader, productsLoader } from './loaders';
+import { Home, NewProduct, NotFound, ProductDetail, RouteError } from './pages';
 
 /** The routes of the Calculator: a layout with the header and footer, and its pages. */
 export const routes: RouteObject[] = [
@@ -16,6 +16,11 @@ export const routes: RouteObject[] = [
         ErrorBoundary: RouteError,
         children: [
           { index: true, Component: Home, loader: productsLoader },
+          {
+            path: 'productos/nuevo',
+            Component: NewProduct,
+            action: createProductAction,
+          },
           {
             path: 'productos/:id',
             Component: ProductDetail,
