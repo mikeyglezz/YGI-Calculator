@@ -1,23 +1,26 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
-import App from './App';
-import { OrderProvider } from './context';
 import { menuItems } from './data/db';
 import { ORDER_STORAGE_KEY } from './hooks';
 
-/** Renders the app inside its OrderProvider, as main.tsx does. */
-const renderApp = () => render(<App />, { wrapper: OrderProvider });
+import { renderApp } from './test';
+
+/** Opens the app at the menu and waits until its loader has finished. */
+const renderMenu = async () => {
+  renderApp('/');
+  await screen.findByRole('heading', { name: 'Menú' });
+};
 
 describe('App', () => {
-  it('shows the menu and the order sections', () => {
-    renderApp();
+  it('shows the menu and the order sections', async () => {
+    await renderMenu();
     expect(screen.getByRole('heading', { name: 'Menú' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Orden' })).toBeInTheDocument();
   });
 
-  it('shows the 12 products of the menu', () => {
-    renderApp();
+  it('shows the 12 products of the menu', async () => {
+    await renderMenu();
     expect(screen.getAllByRole('button', { name: /€/ })).toHaveLength(12);
     expect(
       screen.getByRole('button', { name: /café capuchino/i })
@@ -26,7 +29,7 @@ describe('App', () => {
 
   it('adds a product to the order and increases its quantity', async () => {
     const user = userEvent.setup();
-    renderApp();
+    await renderMenu();
 
     const tequila = screen.getByRole('button', { name: /tequila/i });
     await user.click(tequila);
@@ -39,7 +42,7 @@ describe('App', () => {
 
   it('adds products, chooses a tip and shows the total', async () => {
     const user = userEvent.setup();
-    renderApp();
+    await renderMenu();
 
     const pizza = screen.getByRole('button', {
       name: /pizza a la leña chica/i,
@@ -63,7 +66,7 @@ describe('App', () => {
 
   it('applies a custom tip written by the customer', async () => {
     const user = userEvent.setup();
-    renderApp();
+    await renderMenu();
 
     await user.click(screen.getByRole('button', { name: /tequila/i }));
     await user.type(screen.getByLabelText('Otro porcentaje'), '15');
@@ -75,7 +78,7 @@ describe('App', () => {
 
   it('changes quantities, removes a line and clears the order', async () => {
     const user = userEvent.setup();
-    renderApp();
+    await renderMenu();
 
     await user.click(screen.getByRole('button', { name: /tequila/i }));
     await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
@@ -101,7 +104,7 @@ describe('App', () => {
 
   it('pays the order and shows the paid total', async () => {
     const user = userEvent.setup();
-    renderApp();
+    await renderMenu();
 
     await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
     await user.click(screen.getByRole('button', { name: '10 %' }));
@@ -113,15 +116,66 @@ describe('App', () => {
     expect(screen.getByText('Tu orden está vacía')).toBeInTheDocument();
   });
 
-  it('restores the order from localStorage on load', () => {
+  it('restores the order from localStorage on load', async () => {
     localStorage.setItem(
       ORDER_STORAGE_KEY,
       JSON.stringify([{ ...menuItems[8], quantity: 2 }])
     );
 
-    renderApp();
+    await renderMenu();
 
     expect(screen.getByText('Tequila - 40,00 €')).toBeInTheDocument();
     expect(screen.getByText('2 items')).toBeInTheDocument();
+  });
+
+  it('shows the detail of a product and adds it to the order from there', async () => {
+    const user = userEvent.setup();
+    await renderMenu();
+
+    await user.click(
+      screen.getByRole('link', { name: 'Ver detalle de Tequila' })
+    );
+
+    expect(
+      await screen.findByRole('heading', { name: 'Tequila' })
+    ).toBeInTheDocument();
+    expect(screen.getByText('40,00 €')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Añadir a la orden' }));
+    await user.click(screen.getByRole('button', { name: 'Añadir a la orden' }));
+    expect(screen.getByText('Tienes 2 en la orden.')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: 'Volver al menú' }));
+
+    expect(await screen.findByText('Tequila - 40,00 €')).toBeInTheDocument();
+    expect(screen.getByText('2 items')).toBeInTheDocument();
+  });
+
+  it('shows the not found page for an unknown route', async () => {
+    renderApp('/no-existe');
+
+    expect(
+      await screen.findByRole('heading', { name: 'Página no encontrada' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Calculadora de Propinas y Consumo',
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Volver al menú' })
+    ).toHaveAttribute('href', '/');
+  });
+
+  it('shows the not found page for a product that does not exist', async () => {
+    renderApp('/productos/99');
+
+    expect(
+      await screen.findByRole('heading', { name: 'Página no encontrada' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('No existe ningún producto con el id 99.')
+    ).toBeInTheDocument();
   });
 });

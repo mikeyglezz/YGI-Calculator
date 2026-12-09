@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { renderWithRouter } from '../../test';
 import type { MenuItem as MenuItemType } from '../../types';
 import { MenuItem } from './MenuItem';
 
@@ -13,7 +14,7 @@ const item: MenuItemType = {
 
 describe('MenuItem', () => {
   it('shows the product name and price', () => {
-    render(<MenuItem item={item} onAdd={vi.fn()} />);
+    renderWithRouter(<MenuItem item={item} onAdd={vi.fn()} />);
     expect(screen.getByText('Pizza de prueba')).toBeInTheDocument();
     expect(screen.getByText('25,00 €')).toBeInTheDocument();
   });
@@ -21,11 +22,18 @@ describe('MenuItem', () => {
   it('calls onAdd with the product when it is clicked', async () => {
     const user = userEvent.setup();
     const onAdd = vi.fn();
-    render(<MenuItem item={item} onAdd={onAdd} />);
+    renderWithRouter(<MenuItem item={item} onAdd={onAdd} />);
 
     await user.click(screen.getByRole('button', { name: /pizza de prueba/i }));
 
     expect(onAdd).toHaveBeenCalledTimes(1);
     expect(onAdd).toHaveBeenCalledWith(item);
+  });
+
+  it('links to the detail of the product', () => {
+    renderWithRouter(<MenuItem item={item} onAdd={vi.fn()} />);
+    expect(
+      screen.getByRole('link', { name: 'Ver detalle de Pizza de prueba' })
+    ).toHaveAttribute('href', '/productos/1');
   });
 });
