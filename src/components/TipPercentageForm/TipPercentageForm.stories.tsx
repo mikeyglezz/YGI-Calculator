@@ -23,3 +23,15 @@ export const Selected: Story = {
     tip: 0.2,
   },
 };
+
+export const CustomTip: Story = {
+  args: {
+    tip: 0.15,
+  },
+};
+
+export const InvalidCustomTip: Story = {
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.type(canvas.getByLabelText('Otro porcentaje'), '0');
+  },
+};
