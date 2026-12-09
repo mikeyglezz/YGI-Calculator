@@ -1,7 +1,9 @@
 {
   "entryPoints": [
+    "src/api/index.ts",
     "src/context/index.ts",
     "src/hooks/index.ts",
+    "src/loaders/index.ts",
     "src/types/index.ts",
     "src/utils/index.ts"
   ],
