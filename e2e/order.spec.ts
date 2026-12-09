@@ -15,13 +15,13 @@ test.describe('Order', () => {
   }) => {
     const order = orderPanel(page);
 
-    await page.getByRole('button', { name: /Pizza a la Leña Chica/ }).click();
+    await page.getByRole('button', { name: /Pizza Chica/ }).click();
     await page.getByRole('button', { name: /Tequila/ }).click();
     await expect(order.getByText('2 items')).toBeVisible();
 
     await order
       .getByRole('button', {
-        name: 'Añadir una unidad de Pizza a la Leña Chica',
+        name: 'Añadir una unidad de Pizza Chica',
       })
       .click();
     await expect(order.getByText('3 items')).toBeVisible();
@@ -44,7 +44,7 @@ test.describe('Order', () => {
 
     await order
       .getByRole('button', {
-        name: 'Quitar una unidad de Pizza a la Leña Chica',
+        name: 'Quitar una unidad de Pizza Chica',
       })
       .click();
     // 30 + 40 = 70; 20 % of 70 = 14; 70 + 14 = 84
@@ -92,8 +92,8 @@ test.describe('Order', () => {
   test('has no accessibility violations with the order full', async ({
     page,
   }) => {
-    await page.getByRole('button', { name: /Pizza a la Leña Chica/ }).click();
-    await page.getByRole('button', { name: /Rib Eye 800g/ }).click();
+    await page.getByRole('button', { name: /Pizza Chica/ }).click();
+    await page.getByRole('button', { name: /Rib Eye/ }).click();
     await page.getByRole('button', { name: /Tequila/ }).click();
     await orderPanel(page).getByRole('button', { name: '20 %' }).click();
 
