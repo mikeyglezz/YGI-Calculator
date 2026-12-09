@@ -30,6 +30,10 @@ export const ProductDetail: Story = {
   args: { route: '/productos/9' },
 };
 
+export const NewProduct: Story = {
+  args: { route: '/productos/nuevo' },
+};
+
 export const NotFound: Story = {
   args: { route: '/no-existe' },
 };
