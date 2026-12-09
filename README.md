@@ -4,6 +4,10 @@ Aplicación de React para tomar la orden de un restaurante: eliges productos del
 
 Práctica del módulo Desarrollo de Interfaces (2.º DAM), hecha en paralelo a GuitarLA.
 
+- **Aplicación**: https://mikeyglezz.github.io/YGI-Calculator/
+- **Storybook**: https://mikeyglezz.github.io/YGI-Calculator/storybook/
+- **Documentación del código** (TypeDoc): https://mikeyglezz.github.io/YGI-Calculator/docs/
+
 ## Capturas
 
 **Escritorio**, con productos y propina:
@@ -161,6 +165,15 @@ supabase/         SQL de la tabla, el bucket, los datos y los permisos
 
 `.github/workflows/ci.yml` ejecuta en cada push a `main` y en cada pull request: `npm ci`, lint, `format:check`, los tests de Vitest, el build y el build de Storybook.
 
+## Despliegue
+
+`.github/workflows/deploy.yml` publica en GitHub Pages, en cada push a `main`, la aplicación, Storybook (`/storybook/`) y la documentación de TypeDoc (`/docs/`). Para que funcione:
+
+- En **Settings → Pages**, la fuente (_Source_) tiene que ser **GitHub Actions**.
+- En **Settings → Secrets and variables → Actions**, los _secrets_ `VITE_SUPABASE_URL` y `VITE_SUPABASE_PUBLISHABLE_KEY`, que se leen al compilar.
+
+Como la web cuelga de una subcarpeta (`/<repo>/`), el build recibe `BASE_PATH`, que se usa como `base` de Vite y como `basename` del router, y `404.html` es una copia de `index.html` para que una ruta abierta directamente, como `/productos/9`, llegue al router.
+
 ## Mejoras para subir nota
 
 - **M-01 Contexto**: `OrderProvider` crea la orden con `useOrder` y la comparte; las páginas la leen con `useOrderContext`, que da un error claro si se usa fuera del provider.
@@ -171,6 +184,7 @@ supabase/         SQL de la tabla, el bucket, los datos y los permisos
 - **M-06 Pruebas E2E con Playwright y auditoría con axe** (ver [Tests](#tests)).
 - **M-07 Documentación**: TypeDoc del código y este README con la instalación, las variables de entorno y la API.
 - **M-08 Integración continua con GitHub Actions** (ver [Integración continua](#integración-continua)).
+- **M-09 Despliegue en GitHub Pages**: la aplicación, Storybook y la documentación publicadas (ver [Despliegue](#despliegue)).
 
 Además, de la versión anterior: lectura segura de `localStorage` con datos corruptos, test de snapshot del `Footer`, cobertura por encima del 80 % (`npm run coverage`) y animación de las líneas nuevas que respeta `prefers-reduced-motion`.
 
