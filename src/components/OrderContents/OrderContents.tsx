@@ -44,7 +44,7 @@ export const OrderContents = ({
           {order.map((item) => (
             <li
               key={item.id}
-              className="motion-safe:animate-fade-in flex items-center gap-3 py-3"
+              className="animate-fade-in flex items-center gap-3 py-3"
             >
               <img
                 className="size-14 rounded-lg object-cover"
