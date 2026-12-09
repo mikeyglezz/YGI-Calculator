@@ -13,6 +13,16 @@ const renderMenu = async () => {
 };
 
 describe('App', () => {
+  it('shows a loading message until the menu arrives', async () => {
+    renderApp('/');
+
+    expect(screen.getByRole('status')).toHaveTextContent('Cargando…');
+    expect(
+      await screen.findByRole('heading', { name: 'Menú' })
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+
   it('shows the menu and the order sections', async () => {
     await renderMenu();
     expect(screen.getByRole('heading', { name: 'Menú' })).toBeInTheDocument();

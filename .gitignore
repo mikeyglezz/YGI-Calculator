@@ -30,3 +30,6 @@ coverage
 
 # TypeDoc output
 docs/api
+
+# Supabase keys of each developer (see .env.example)
+.env

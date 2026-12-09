@@ -17,11 +17,7 @@ export const MenuItem = ({ item, onAdd }: MenuItemProps) => {
         onClick={() => onAdd(item)}
         className="focus-visible:outline-brand-700 flex w-full flex-1 cursor-pointer flex-col text-left focus-visible:outline-2 focus-visible:-outline-offset-2"
       >
-        <img
-          className="aspect-4/3 w-full object-cover"
-          src={`/img/${image}.jpg`}
-          alt=""
-        />
+        <img className="aspect-4/3 w-full object-cover" src={image} alt="" />
         <span className="flex flex-1 flex-col justify-between gap-2 p-3">
           <span className="text-stone-700">{name}</span>
           <span className="text-brand-700 font-black">
