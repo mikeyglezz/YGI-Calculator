@@ -61,11 +61,11 @@ describe('App', () => {
     await renderMenu();
 
     const pizza = screen.getByRole('button', {
-      name: /pizza a la leña chica/i,
+      name: /pizza chica/i,
     });
     await user.click(pizza);
     await user.click(pizza);
-    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+    await user.click(screen.getByRole('button', { name: /rib eye/i }));
     await user.click(screen.getByRole('button', { name: /tequila/i }));
     await user.click(screen.getByRole('button', { name: '20 %' }));
 
@@ -97,7 +97,7 @@ describe('App', () => {
     await renderMenu();
 
     await user.click(screen.getByRole('button', { name: /tequila/i }));
-    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+    await user.click(screen.getByRole('button', { name: /rib eye/i }));
 
     await user.click(
       screen.getByRole('button', { name: 'Añadir una unidad de Tequila' })
@@ -110,7 +110,7 @@ describe('App', () => {
     expect(screen.getByText('2 items')).toBeInTheDocument();
 
     await user.click(
-      screen.getByRole('button', { name: 'Eliminar Rib Eye 800g de la orden' })
+      screen.getByRole('button', { name: 'Eliminar Rib Eye de la orden' })
     );
     expect(orderLines()).toHaveLength(1);
 
@@ -122,7 +122,7 @@ describe('App', () => {
     const user = userEvent.setup();
     await renderMenu();
 
-    await user.click(screen.getByRole('button', { name: /rib eye 800g/i }));
+    await user.click(screen.getByRole('button', { name: /rib eye/i }));
     await user.click(screen.getByRole('button', { name: '10 %' }));
     await user.click(screen.getByRole('button', { name: 'Pagar' }));
 
