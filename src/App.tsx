@@ -7,8 +7,8 @@ import {
   OrderTotals,
   TipPercentageForm,
 } from './components';
+import { useOrderContext } from './context';
 import { menuItems } from './data/db';
-import { useOrder } from './hooks';
 
 const App = () => {
   const [menu] = useState(menuItems);
@@ -23,7 +23,7 @@ const App = () => {
     setTip,
     clearOrder,
     payOrder,
-  } = useOrder();
+  } = useOrderContext();
 
   return (
     <>
