@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import { useOrder } from '../hooks';
 import { OrderContext } from './OrderContext';
 
-type OrderProviderProps = {
+/** Props of {@link OrderProvider}. */
+export type OrderProviderProps = {
   children: ReactNode;
 };
 
